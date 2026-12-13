@@ -32,11 +32,11 @@ html, body {
 
 /* Nombre animado letra por letra */
 #nombre {
-  display: flex; justify-content: center; flex-wrap: wrap;
+  display: flex; justify-content: center; flex-wrap: nowrap;
   font-family: 'Pacifico', 'Brush Script MT', cursive;
   font-weight: 400;
-  font-size: clamp(4.5rem, 16vw, 14rem);
-  line-height: 1.2;
+  font-size: clamp(2.6rem, 10.5vw, 10.5rem);
+  line-height: 1.05;
   animation: latido 3.2s ease-in-out infinite;
 }
 #nombre .l {
@@ -65,27 +65,33 @@ html, body {
 }
 
 #textoPerdon {
-  margin-top: 2vh;
-  max-width: 34ch;
-  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  margin-top: clamp(10px, 1.8vh, 20px);
+  max-width: 38ch;
+  font-size: clamp(1.05rem, 1.75vw, 1.65rem);
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.42;
   color: #f1125c;
   text-shadow: 0 0 14px rgba(255, 200, 100, .35);
 }
 
 .botones {
-  margin-top: 6vh;
-  display: flex; gap: 40px; align-items: center; justify-content: center;
+    margin-top: clamp(18px, 3.8vh, 42px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(14px, 3vw, 40px);
+  align-items: center;
+  justify-content: center;
 }
 .hueco { display: inline-block; min-width: 190px; min-height: 58px; }
 
 .btn {
-  font-family: inherit; font-weight: 600;
-  font-size: 1.35rem;
-  padding: 16px 38px;
+    font-family: inherit;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  padding: clamp(11px, 1.5vh, 15px) clamp(22px, 2.6vw, 34px);
   border-radius: 999px;
-  border: none; cursor: pointer;
+  border: none;
+  cursor: pointer;
   white-space: nowrap;
   transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), left .45s ease, top .45s ease;
 }
