@@ -22,7 +22,7 @@ const CONFIG = {
   ],
 
   // Mensaje que aparece cuando termina la canción
-  mensajeFinal: "TE AULLO, AMOR",
+  mensajeFinal: "TE AÚLLO, AMOR",
 
   // Si los subtítulos salen muy tarde, pon un número positivo (segundos).
   // Si salen muy pronto, pon uno negativo. Ejemplo: 0.5  o  -0.3
@@ -60,7 +60,7 @@ const CONFIG = {
 [01:11.52] Y creo haber madurado pero entonces alguien se te va encima 
 [01:16.32] Podria enfurecer y darlo todo si me veo en la obligacion 
 [01:19.84] No es que quiera hacerlo, pero sabes que voy a demostrarlo 
-[01:23.38] OOO, y si es necesario haria cualquier cosa por ti 
+[01:23.38] OOO y si es necesario haria cualquier cosa por ti 
 [01:27.14] No digo que no tengamos problemas 
 [01:30.98] Sé que ambos podemos ser malhumorados
 [01:34.74] Pero si alguien intenta causar problemas
