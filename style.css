@@ -176,7 +176,7 @@ html, body {
   position: absolute;
   width: clamp(130px, 15vw, 270px);
   padding: 8px 8px 24px;
-  background: #fff;
+  background: #141314;
   border-radius: 4px;
   opacity: 0;
   transform: translateY(-50%) rotate(var(--r, 0deg));
