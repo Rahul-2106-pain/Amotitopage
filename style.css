@@ -1,0 +1,204 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+#fotos  {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  transition: opacity 2.5s ease;
+}
+#fotos.tenue { opacity: .25; }
+#lienzo {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: 2; pointer-events: none;
+}
+
+.pantalla {
+  position: fixed; inset: 0; z-index: 3;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 4vh 6vw;
+}
+
+/* ---------- Pantalla 1 ---------- */
+#pantalla1 { transition: opacity 1.2s ease, filter 1.2s ease; }
+#pantalla1.salir { opacity: 0; filter: blur(14px); pointer-events: none; }
+
+/* Nombre animado letra por letra */
+#nombre {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  font-family: 'Pacifico', 'Brush Script MT', cursive;
+  font-weight: 400;
+  font-size: clamp(4.5rem, 16vw, 14rem);
+  line-height: 1.2;
+  animation: latido 3.2s ease-in-out infinite;
+}
+#nombre .l {
+  display: inline-block;
+  opacity: 0;
+  color: var(--c);
+  text-shadow: 0 0 .22em var(--g), 0 0 .6em var(--g);
+  animation:
+    entra 1.1s cubic-bezier(.2, 1.4, .4, 1) forwards,
+    flota 3.6s ease-in-out infinite;
+  animation-delay:
+    calc(var(--i) * .2s),
+    calc(1.6s + var(--i) * .28s);
+}
+@keyframes entra {
+  from { opacity: 0; transform: translateY(-70px) scale(.3) rotate(-14deg); filter: blur(12px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes flota {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-.1em) rotate(2.5deg); }
+}
+@keyframes latido {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 190, 90, .30)); }
+  50%      { filter: drop-shadow(0 0 34px rgba(255, 126, 182, .60)); }
+}
+
+#textoPerdon {
+  margin-top: 2vh;
+  max-width: 34ch;
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: #f1125c;
+  text-shadow: 0 0 14px rgba(255, 200, 100, .35);
+}
+
+.botones {
+  margin-top: 6vh;
+  display: flex; gap: 40px; align-items: center; justify-content: center;
+}
+.hueco { display: inline-block; min-width: 190px; min-height: 58px; }
+
+.btn {
+  font-family: inherit; font-weight: 600;
+  font-size: 1.35rem;
+  padding: 16px 38px;
+  border-radius: 999px;
+  border: none; cursor: pointer;
+  white-space: nowrap;
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), left .45s ease, top .45s ease;
+}
+.btn.si {
+  background: linear-gradient(135deg, #ffd84a, #ff7eb6);
+  color: #3a0b24;
+  box-shadow: 0 0 28px rgba(255, 190, 90, .55), 0 0 60px rgba(255, 126, 182, .3);
+  position: relative; z-index: 5;
+  transition: transform .55s cubic-bezier(.25, .9, .35, 1);
+}
+.btn.si .t { display: inline-block; transition: transform .55s cubic-bezier(.25, .9, .35, 1); }
+.btn.no {
+  background: transparent;
+  color: rgba(255, 255, 255, .8);
+  border: 1px solid rgba(255, 255, 255, .35);
+  z-index: 4;
+}
+
+/* ---------- Pantalla 2 ---------- */
+#pantalla2 {
+  opacity: 0; visibility: hidden;
+  transition: opacity 2.2s ease;
+  pointer-events: none;
+  justify-content: center;
+  padding-bottom: 8vh;
+}
+#pantalla2.activa { opacity: 1; visibility: visible; }
+
+#letra {
+  width: min(900px, 58vw);
+  min-height: 30vh;
+  display: flex; flex-direction: column; gap: 1.6vh;
+  align-items: center;
+  transition: opacity 1.5s ease;
+}
+#letra.oculta { opacity: 0; }
+
+.linea { min-height: 1.3em; line-height: 1.3; }
+.linea.prev, .linea.next {
+  font-size: clamp(1.1rem, 1.9vw, 1.8rem);
+  color: rgba(255, 233, 184, .32);
+}
+.linea.act {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.7rem, 3.3vw, 3.2rem);
+  color: #fff7dc;
+  text-shadow: 0 0 18px rgba(255, 210, 90, .8), 0 0 46px rgba(255, 126, 182, .55);
+}
+.linea.act.pop { animation: aparece .55s ease; }
+@keyframes aparece {
+  from { opacity: 0; transform: translateY(14px) scale(.97); filter: blur(5px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+#final {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3vh;
+  text-align: center;
+  padding: 4vh 6vw;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.6), transparent 72%);
+  transition: opacity 2.5s ease;
+}
+#final.ver { opacity: 1; }
+
+#final .msg {
+  display: inline-block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 10vw, 9rem);
+  letter-spacing: .05em;
+  background: linear-gradient(90deg, #ffd84a, #ff9fc8, #ff6fae);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 30px rgba(255, 190, 90, .6));
+  animation: latido 2.6s ease-in-out infinite;
+}
+
+/* ---------- Fotos estáticas (aparecen con un fundido y se quedan) ---------- */
+.foto {
+  position: absolute;
+  width: clamp(130px, 15vw, 270px);
+  padding: 8px 8px 24px;
+  background: #fff;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(-50%) rotate(var(--r, 0deg));
+  box-shadow: 0 0 40px rgba(255, 126, 182, .5), 0 0 90px rgba(255, 216, 74, .25);
+  animation: aparecerFoto 6s ease-in-out forwards;
+  animation-delay: var(--d, 0s);
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 30vh;             /* si la foto es muy alta, se recorta solo lo que sobra */
+  object-fit: cover;
+  object-position: var(--enf, center center);
+}
+@keyframes aparecerFoto {
+  from { opacity: 0;   transform: translateY(-50%) rotate(var(--r, 0deg)) scale(.92); }
+  to   { opacity: .96; transform: translateY(-50%) rotate(var(--r, 0deg)) scale(1); }
+}
+
+/* ---------- Destello de transición ---------- */
+#destello {
+  position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at center, rgba(255, 220, 120, .9), rgba(255, 126, 182, .55) 45%, transparent 75%);
+}
+#destello.go { animation: destello 1.8s ease-out; }
+@keyframes destello {
+  0%   { opacity: 0; }
+  25%  { opacity: 1; }
+  100% { opacity: 0; }
+}

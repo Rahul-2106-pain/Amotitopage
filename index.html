@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para Nas-ya 🌷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="fotos"></div>
+  <canvas id="lienzo"></canvas>
+
+  <!-- PANTALLA 1: la pregunta -->
+  <section id="pantalla1" class="pantalla">
+    <h1 id="nombre"></h1>
+    <p id="textoPerdon"></p>
+    <div class="botones">
+      <button id="btnSi" class="btn si"></button>
+      <span class="hueco"><button id="btnNo" class="btn no"></button></span>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: la canción -->
+  <section id="pantalla2" class="pantalla">
+    <div id="letra">
+      <div class="linea prev"></div>
+      <div class="linea act"></div>
+      <div class="linea next"></div>
+    </div>
+    <div id="final"></div>
+  </section>
+
+  <div id="destello"></div>
+  <audio id="audio" preload="auto"></audio>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
